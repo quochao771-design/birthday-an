@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>🎂 Sinh nhật bạn An 🎉</title>
+
+<!-- Font đẹp -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: white;
+    background: radial-gradient(circle at top, #ff758c, #ff7eb3, #6a11cb);
+}
+
+/* Tiêu đề */
+h1 {
+    margin-top: 40px;
+    font-size: 70px;
+    font-family: 'Pacifico', cursive;
+    text-shadow: 0 0 25px rgba(255,255,255,0.9);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 40px #ffd6ff; }
+}
+
+/* Countdown */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+    transition: transform 0.3s;
+}
+
+.box:hover {
+    transform: scale(1.1);
+}
+
+.number {
+    font-size: 50px;
+    font-weight: 600;
+}
+
+.label {
+    font-size: 18px;
+}
+
+/* Bánh */
+.cake {
+    font-size: 100px;
+    margin-top: 20px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Bóng bay */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    font-size: 40px;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-120vh);
+    }
+}
+
+/* Pháo hoa */
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    from { transform: scale(1); opacity: 1; }
+    to {
+        transform: scale(15);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 40px;
+    font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Sinh nhật bạn An 🎂</h1>
+<div class="cake">🎂</div>
+
+<div class="countdown">
+    <div class="box"><div id="days" class="number">0</div><div class="label">Ngày</div></div>
+    <div class="box"><div id="hours" class="number">0</div><div class="label">Giờ</div></div>
+    <div class="box"><div id="minutes" class="number">0</div><div class="label">Phút</div></div>
+    <div class="box"><div id="seconds" class="number">0</div><div class="label">Giây</div></div>
+</div>
+
+<div class="footer">🎈 Chờ ngày đặc biệt của An 🎁</div>
+
+<script>
+const targetDate = new Date("June 2, 2026 00:00:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        document.body.innerHTML = "<h1>🎉 CHÚC MỪNG SINH NHẬT AN 🎂🎆</h1>";
+        startFireworks();
+        return;
+    }
+
+    document.getElementById("days").innerText = Math.floor(distance / (1000*60*60*24));
+    document.getElementById("hours").innerText = Math.floor((distance/(1000*60*60))%24);
+    document.getElementById("minutes").innerText = Math.floor((distance/(1000*60))%60);
+    document.getElementById("seconds").innerText = Math.floor((distance/1000)%60);
+}
+setInterval(updateCountdown, 1000);
+
+/* Bóng bay */
+function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerText = ["🎈","🎉","✨"][Math.floor(Math.random()*3)];
+    balloon.style.left = Math.random()*100 + "vw";
+    balloon.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(balloon);
+
+    setTimeout(() => balloon.remove(), 10000);
+}
+setInterval(createBalloon, 500);
+
+/* Pháo hoa */
+function createFirework(x, y) {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = x + "px";
+    fw.style.top = y + "px";
+    document.body.appendChild(fw);
+
+    setTimeout(() => fw.remove(), 1000);
+}
+
+function startFireworks() {
+    setInterval(() => {
+        createFirework(Math.random()*window.innerWidth, Math.random()*window.innerHeight);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
